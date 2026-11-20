@@ -3,6 +3,11 @@ def years():
 	from datetime import date
 	return list(range(date.today().year, 1899, -1))
 
+def networks():
+	from modules.kodi_utils import get_addoninfo, json, open_file
+	path = 'special://home/addons/%s/resources/networks.json'
+	with open_file(path % get_addoninfo('id')) as file: return json.loads(file.read())
+
 movie_certifications = 'G', 'PG', 'PG-13', 'R', 'NC-17', 'NR'
 tvshow_certifications = 'tv-y', 'tv-y7', 'tv-g', 'tv-pg', 'tv-14', 'tv-ma'
 media_lists = 'tmdb%', 'trakt%', 'mdb%', 'imdb%', 'pov%', 'POV%', 'subtitles%', 'https%'
@@ -93,81 +98,6 @@ meta_languages = {
 	'Vietnamese':          {'long': 'vie', 'short': 'vi', 'iso': 'vi'}
 }
 
-networks = (
-	{'logo': 'https://imgup.uk/i/b0km8HUm.png', 'id': 129,  'name': 'A&E'},
-	{'logo': 'https://imgup.uk/i/J3YYYGX7.png', 'id': 2,    'name': 'ABC'},
-	{'logo': 'https://imgup.uk/i/v1Es9DyO.png', 'id': 2697, 'name': 'Acorn TV'},
-	{'logo': 'https://imgup.uk/i/L0r8utz4.png', 'id': 80,   'name': 'Adult Swim'},
-	{'logo': 'https://imgup.uk/i/EaPIAAEB.png', 'id': 1024, 'name': 'Amazon'},
-	{'logo': 'https://imgup.uk/i/GyJBgNZR.png', 'id': 174,  'name': 'AMC'},
-	{'logo': 'https://imgup.uk/i/600kHyoL.png', 'id': 91,   'name': 'Animal Planet'},
-	{'logo': 'https://imgup.uk/i/DVrQ5987.png', 'id': 2552, 'name': 'Apple TV +'},
-	{'logo': 'https://imgup.uk/i/l8sxjdh8.png', 'id': 173,  'name': 'AT-X'},
-	{'logo': 'https://imgup.uk/i/zA6NpnQK.png', 'id': 251,  'name': 'Audience'},
-	{'logo': 'https://imgup.uk/i/yK9xyozN.png', 'id': 493,  'name': 'BBC America'},
-	{'logo': 'https://imgup.uk/i/Yy54acmd.png', 'id': 4,    'name': 'BBC One'},
-	{'logo': 'https://imgup.uk/i/aTtCan3W.png', 'id': 332,  'name': 'BBC Two'},
-	{'logo': 'https://imgup.uk/i/DMKp97rI.png', 'id': 3,    'name': 'BBC Three'},
-	{'logo': 'https://imgup.uk/i/pocAIDTE.png', 'id': 100,  'name': 'BBC Four'},
-	{'logo': 'https://imgup.uk/i/tD79Ipre.png', 'id': 24,   'name': 'BET'},
-	{'logo': 'https://imgup.uk/i/Lb2oDU2U.png', 'id': 74,   'name': 'Bravo'},
-	{'logo': 'https://imgup.uk/i/HGalt0MZ.png', 'id': 56,   'name': 'Cartoon Network'},
-	{'logo': 'https://imgup.uk/i/NPBQEisc.png', 'id': 32,   'name': 'CBC'},
-	{'logo': 'https://imgup.uk/i/6bMnwoaB.png', 'id': 1709, 'name': 'CBS All Access'},
-	{'logo': 'https://imgup.uk/i/170IZ6XM.png', 'id': 16,   'name': 'CBS'},
-	{'logo': 'https://imgup.uk/i/aQZjVdY1.png', 'id': 26,   'name': 'Channel 4'},
-	{'logo': 'https://imgup.uk/i/AZD6RqSW.png', 'id': 99,   'name': 'Channel 5'},
-	{'logo': 'https://imgup.uk/i/9bwIrv8j.png', 'id': 359,  'name': 'Cinemax'},
-	{'logo': 'https://imgup.uk/i/VZESG35d.png', 'id': 47,   'name': 'Comedy Central'},
-	{'logo': 'https://imgup.uk/i/vhpzDypM.png', 'id': 928,  'name': 'Crackle'},
-	{'logo': 'https://imgup.uk/i/PO4kKNF7.png', 'id': 110,  'name': 'CTV'},
-	{'logo': 'https://imgup.uk/i/yN7amjvR.png', 'id': 2243, 'name': 'DC Universe'},
-	{'logo': 'https://imgup.uk/i/6n8wriF1.png', 'id': 64,   'name': 'Discovery Channel'},
-	{'logo': 'https://imgup.uk/i/uIx0MTfw.png', 'id': 54,   'name': 'Disney Channel'},
-	{'logo': 'https://imgup.uk/i/Cs0BF9Lz.png', 'id': 44,   'name': 'Disney XD'},
-	{'logo': 'https://imgup.uk/i/UlvUpehj.png', 'id': 2739, 'name': 'Disney+'},
-	{'logo': 'https://imgup.uk/i/bwL5PhQE.png', 'id': 76,   'name': 'E!'},
-	{'logo': 'https://imgup.uk/i/bsPlewow.png', 'id': 136,  'name': 'E4'},
-	{'logo': 'https://imgup.uk/i/E6cbCyrT.png', 'id': 19,   'name': 'FOX'},
-	{'logo': 'https://imgup.uk/i/OylojmpZ.png', 'id': 1267, 'name': 'Freeform'},
-	{'logo': 'https://imgup.uk/i/4T4wWgkc.png', 'id': 384,  'name': 'Hallmark Channel'},
-	{'logo': 'https://imgup.uk/i/CjGA6ZTV.png', 'id': 3186, 'name': 'HBO Max'},
-	{'logo': 'https://imgup.uk/i/XinXNgKy.png', 'id': 49,   'name': 'HBO'},
-	{'logo': 'https://imgup.uk/i/qBW4f4zI.png', 'id': 210,  'name': 'HGTV'},
-	{'logo': 'https://imgup.uk/i/l4GJ8jUI.png', 'id': 65,   'name': 'History Channel'},
-	{'logo': 'https://imgup.uk/i/4RNRAC24.png', 'id': 453,  'name': 'Hulu'},
-	{'logo': 'https://imgup.uk/i/Br8N3wq9.png', 'id': 9,    'name': 'ITV'},
-	{'logo': 'https://imgup.uk/i/6ljx7vRl.png', 'id': 34,   'name': 'Lifetime'},
-	{'logo': 'https://imgup.uk/i/8GhZXNIM.png', 'id': 33,   'name': 'MTV'},
-	{'logo': 'https://imgup.uk/i/b8QwVqza.png', 'id': 43,   'name': 'National Geographic'},
-	{'logo': 'https://imgup.uk/i/Oh5b7zV9.png', 'id': 6,    'name': 'NBC'},
-	{'logo': 'https://imgup.uk/i/zIPVvGt4.png', 'id': 213,  'name': 'Netflix'},
-	{'logo': 'https://imgup.uk/i/NFc8AoPj.png', 'id': 35,   'name': 'Nick Junior'},
-	{'logo': 'https://imgup.uk/i/m19H8Ilu.png', 'id': 13,   'name': 'Nickelodeon'},
-	{'logo': 'https://imgup.uk/i/aAfWG5vb.png', 'id': 2076, 'name': 'Paramount Network'},
-	{'logo': 'https://imgup.uk/i/V8qZ0txq.png', 'id': 4330, 'name': 'Paramount+'},
-	{'logo': 'https://imgup.uk/i/86kROvHA.png', 'id': 14,   'name': 'PBS'},
-	{'logo': 'https://imgup.uk/i/TWdNSXIc.png', 'id': 3353, 'name': 'Peacock'},
-	{'logo': 'https://imgup.uk/i/VKKHH6Yw.png', 'id': 67,   'name': 'Showtime'},
-	{'logo': 'https://imgup.uk/i/hRZ8sVVK.png', 'id': 214,  'name': 'Sky One'},
-	{'logo': 'https://imgup.uk/i/nYYz2jDy.png', 'id': 55,   'name': 'Spike'},
-	{'logo': 'https://imgup.uk/i/AqS5xcuM.png', 'id': 318,  'name': 'Starz'},
-	{'logo': 'https://imgup.uk/i/ykOpdsIU.png', 'id': 270,  'name': 'SundanceTV'},
-	{'logo': 'https://imgup.uk/i/U3xBXTPn.png', 'id': 77,   'name': 'Syfy'},
-	{'logo': 'https://imgup.uk/i/FKoDeNrH.png', 'id': 68,   'name': 'TBS'},
-	{'logo': 'https://imgup.uk/i/VzGtJxPA.png', 'id': 71,   'name': 'The CW'},
-	{'logo': 'https://imgup.uk/i/6cOuwXHV.png', 'id': 21,   'name': 'The WB'},
-	{'logo': 'https://imgup.uk/i/cAjSo3b5.png', 'id': 84,   'name': 'TLC'},
-	{'logo': 'https://imgup.uk/i/TgjhMo2Z.png', 'id': 41,   'name': 'TNT'},
-	{'logo': 'https://imgup.uk/i/36fvsah3.png', 'id': 209,  'name': 'Travel Channel'},
-	{'logo': 'https://imgup.uk/i/rfXjxgKk.png', 'id': 364,  'name': 'truTV'},
-	{'logo': 'https://imgup.uk/i/9RAPA1PH.png', 'id': 397,  'name': 'TV Land'},
-	{'logo': 'https://imgup.uk/i/YMEYCEdW.png', 'id': 30,   'name': 'USA Network'},
-	{'logo': 'https://imgup.uk/i/4Oamxw1I.png', 'id': 158,  'name': 'VH1'},
-	{'logo': 'https://imgup.uk/i/MzVh1jHB.png', 'id': 202,  'name': 'WGN America'},
-	{'logo': 'https://imgup.uk/i/bxj43JrL.png', 'id': 1436, 'name': 'YouTube Red'}
-)
-
 oscar_winners = (
 	1054867, 1064213, 872585, 545611, 776503, 581734, #2020s
 	496243, 490132, 399055, 376867, 314365, 194662, 76203, 68734, 74643, 45269, #2010s
@@ -181,3 +111,4 @@ oscar_winners = (
 	770, 34106, 43278, 43277, 12311, 3078, 56164, 33680, 42861, 143, #1930s
 	65203, 28966, 631
 )
+

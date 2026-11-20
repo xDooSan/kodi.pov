@@ -4,7 +4,7 @@
   [COLOR dodgerblue][B]Version 6.10[/B][/COLOR]
 * Refactored to fix Kodi 22 Piers log warnings.
 + Added Recently Watched Episodes to TV Shows menu, requires check for new items.
-+ Added torrentfunk, torrentgalaxy, animetosho.
++ Added torrentfunk, torrentgalaxy, therargb, animetosho.
 * Changed subtitles, no api key needed.
 
   [COLOR dodgerblue][B]Version 6.09[/B][/COLOR]
