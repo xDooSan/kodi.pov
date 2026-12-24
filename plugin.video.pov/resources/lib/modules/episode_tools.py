@@ -1,6 +1,5 @@
 import json
 from random import choice
-from threading import Thread
 from indexers.metadata import all_episodes_meta, season_episodes_meta, tvshow_meta
 from modules import kodi_utils, settings
 from modules.sources import Sources
@@ -17,10 +16,10 @@ def SmartPlay(params):
 	from caches.watched_cache import get_next_episodes
 	meta_user_info, current_date = settings.metadata_user_info(), get_datetime()
 	watched_info = get_next_episodes(settings.watched_indicators())
-	watched_info = next((i for i in watched_info if i['media_ids']['tmdb'] == str(tmdb_id)), None)
+	watched_info = next((i for i in watched_info if i['id'] == str(tmdb_id)), None)
 	if watched_info: season, episode = int(watched_info['season']), int(watched_info['episode'])
 	else: season, episode = 1, 0
-	meta = tvshow_meta('tmdb_id', tmdb_id, meta_user_info, current_date)
+	meta = tvshow_meta({'id': tmdb_id}, meta_user_info, current_date)
 	meta.update({'season': season, 'episode': episode})
 	nextep_meta, nextep_params = nextep_playback_info(meta)
 	if nextep_params == 'error': return kodi_utils.notify_error()
@@ -30,9 +29,9 @@ def SmartPlay(params):
 def get_random_episode(tmdb_id, continual=False):
 	meta_user_info, adjust_hours, current_date = settings.metadata_user_info(), settings.date_offset(), get_datetime()
 	tmdb_key = str(tmdb_id)
-	meta = tvshow_meta('tmdb_id', tmdb_id, meta_user_info, current_date)
+	meta = tvshow_meta({'id': tmdb_id}, meta_user_info, current_date)
 	try:
-		all_episodes = all_episodes_meta(meta, meta_user_info, Thread)
+		all_episodes = all_episodes_meta(meta, meta_user_info)
 		episodes_data = []
 		for ep in all_episodes:
 			if ep.get('season') == 0 or not ep.get('premiered'): continue

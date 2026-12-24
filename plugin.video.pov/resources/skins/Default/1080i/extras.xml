@@ -3,7 +3,6 @@
 	<controls>
 		<!-- Background -->
 		<control type="group">
-			<animation effect="zoom" start="0" end="100" time="200" center="auto" tween="quadratic" easing="out">WindowOpen</animation>
 			<width>1920</width>
 			<height>1080</height>
 			<control type="image">
@@ -21,10 +20,10 @@
 					<effect type="slide" start="0,-550" end="0" time="600" center="auto" delay="200" tween="quadratic" easing="out" />
 				</animation>
 			</control>
+			<animation effect="zoom" start="0" end="100" time="200" center="auto" tween="quadratic" easing="out">WindowOpen</animation>
 		</control>
 		<!-- POV Logo and Tips-->
 		<control type="group">
-			<animation effect="fade" start="0" end="100" delay="400" time="500">WindowOpen</animation>
 			<left>5</left>
 			<control type="image">
 				<top>5</top>
@@ -67,29 +66,26 @@
 					<visible>[Control.HasFocus(2049) + String.Contains(Container(2049).ListItem.Property(tikiskins.extras.name),PLAYBACK)] | Control.HasFocus(2057) | Control.HasFocus(2058)</visible>
 				</control>
 			</control>
+			<animation effect="fade" start="0" end="100" delay="400" time="500">WindowOpen</animation>
 		</control>
 		<!-- Top Heading, Poster and Clearlogo -->
 		<control type="group">
-			<control type="image" id="200">
-				<animation type="WindowOpen" reversible="false">
-					<effect type="fade" start="0" end="100" time="450" tween="sine" delay="350" easing="in" />
-					<effect type="slide" start="650" end="0" time="450" center="auto" delay="350" tween="quadratic" easing="out" />
-				</animation>
+			<control id="200" type="image">
 				<left>1250</left>
 				<top>40</top>
 				<width>650</width>
 				<height>1000</height>
 				<aspectratio aligny="top">stretch</aspectratio>
 				<visible>false</visible>
+				<animation type="WindowOpen" reversible="false">
+					<effect type="fade" start="0" end="100" time="450" tween="sine" delay="350" easing="in" />
+					<effect type="slide" start="650" end="0" time="450" center="auto" delay="350" tween="quadratic" easing="out" />
+				</animation>
 			</control>
 			<control type="group">
-				<animation type="WindowOpen" reversible="false">
-					<effect type="fade" start="0" end="100" time="600" tween="sine" delay="200" easing="in" />
-					<effect type="slide" start="0,-550" end="0" time="600" center="auto" delay="200" tween="quadratic" easing="out" />
-				</animation>
 				<control type="image">
-					<top>60</top>
 					<left>240</left>
+					<top>60</top>
 					<width max="480">auto</width>
 					<height>235</height>
 					<aspectratio>keep</aspectratio>
@@ -99,8 +95,8 @@
 					<visible>!String.IsEmpty(Window.Property(tikiskins.extras.clearlogo))</visible>
 				</control>
 				<control type="label">
-					<top>125</top>
 					<left>50</left>
+					<top>125</top>
 					<width max="880">auto</width>
 					<height>120</height>
 					<font>font60</font>
@@ -111,31 +107,30 @@
 					<label>[B]$INFO[Window.Property(tikiskins.extras.title)][/B]</label>
 					<visible>String.IsEmpty(Window.Property(tikiskins.extras.clearlogo))</visible>
 				</control>
+				<animation type="WindowOpen" reversible="false">
+					<effect type="fade" start="0" end="100" time="600" tween="sine" delay="200" easing="in" />
+					<effect type="slide" start="0,-550" end="0" time="600" center="auto" delay="200" tween="quadratic" easing="out" />
+				</animation>
 			</control>
 		</control>
 		<!-- Ratings -->
 		<control type="grouplist">
-			<animation type="WindowOpen" reversible="false">
-				<effect type="fade" start="0" end="100" time="600" tween="sine" delay="200" easing="in" />
-				<effect type="slide" start="0,-550" end="0" time="600" center="auto" delay="200" tween="quadratic" easing="out" />
-			</animation>
-			<top>300</top>
 			<left>75</left>
+			<top>300</top>
 			<width max="870">auto</width>
 			<height>50</height>
-			<itemgap>0</itemgap>
-			<align>center</align>
 			<orientation>horizontal</orientation>
+			<align>center</align>
 			<control type="image">
-				<height>50</height>
 				<width>60</width>
+				<height>50</height>
 				<aspectratio>keep</aspectratio>
 				<texture>imdb_small.png</texture>
 				<visible>!String.IsEmpty(Window.Property(tikiskins.extras.rating.imdb))</visible>
 			</control>
 			<control type="label">
-				<height>50</height>
 				<width>80</width>
+				<height>50</height>
 				<font>font40</font>
 				<textcolor>FFCCCCCC</textcolor>
 				<align>left</align>
@@ -144,15 +139,15 @@
 				<visible>!String.IsEmpty(Window.Property(tikiskins.extras.rating.imdb))</visible>
 			</control>
 			<control type="image">
-				<height>40</height>
 				<width>60</width>
+				<height>40</height>
 				<aspectratio>keep</aspectratio>
 				<texture>metacritic.png</texture>
 				<visible>!String.IsEmpty(Window.Property(tikiskins.extras.rating.metascore))</visible>
 			</control>
 			<control type="label">
-				<height>50</height>
 				<width>80</width>
+				<height>50</height>
 				<font>font40</font>
 				<textcolor>FFCCCCCC</textcolor>
 				<align>left</align>
@@ -161,15 +156,15 @@
 				<visible>!String.IsEmpty(Window.Property(tikiskins.extras.rating.metascore))</visible>
 			</control>
 			<control type="image">
-				<height>40</height>
 				<width>60</width>
+				<height>40</height>
 				<aspectratio>keep</aspectratio>
 				<texture>tomatoes.png</texture>
 				<visible>!String.IsEmpty(Window.Property(tikiskins.extras.rating.rotten_tomatoes))</visible>
 			</control>
 			<control type="label">
-				<height>50</height>
 				<width>80</width>
+				<height>50</height>
 				<font>font40</font>
 				<textcolor>FFCCCCCC</textcolor>
 				<align>left</align>
@@ -178,15 +173,15 @@
 				<visible>!String.IsEmpty(Window.Property(tikiskins.extras.rating.rotten_tomatoes))</visible>
 			</control>
 			<control type="image">
-				<height>40</height>
 				<width>60</width>
+				<height>40</height>
 				<aspectratio>keep</aspectratio>
 				<texture>letterboxd.png</texture>
 				<visible>!String.IsEmpty(Window.Property(tikiskins.extras.rating.letterboxd))</visible>
 			</control>
 			<control type="label">
-				<height>50</height>
 				<width>80</width>
+				<height>50</height>
 				<font>font40</font>
 				<textcolor>FFCCCCCC</textcolor>
 				<align>left</align>
@@ -195,15 +190,15 @@
 				<visible>!String.IsEmpty(Window.Property(tikiskins.extras.rating.letterboxd))</visible>
 			</control>
 			<control type="image">
-				<height>40</height>
 				<width>60</width>
+				<height>40</height>
 				<aspectratio>keep</aspectratio>
 				<texture>trakt.png</texture>
 				<visible>!String.IsEmpty(Window.Property(tikiskins.extras.rating.trakt))</visible>
 			</control>
 			<control type="label">
-				<height>50</height>
 				<width>80</width>
+				<height>50</height>
 				<font>font40</font>
 				<textcolor>FFCCCCCC</textcolor>
 				<align>left</align>
@@ -212,15 +207,15 @@
 				<visible>!String.IsEmpty(Window.Property(tikiskins.extras.rating.trakt))</visible>
 			</control>
 			<control type="image">
-				<height>40</height>
 				<width>60</width>
+				<height>40</height>
 				<aspectratio>keep</aspectratio>
 				<texture>tmdb_small.png</texture>
 				<visible>!String.IsEmpty(Window.Property(tikiskins.extras.rating.tmdb))</visible>
 			</control>
 			<control type="label">
-				<height>50</height>
 				<width>80</width>
+				<height>50</height>
 				<font>font40</font>
 				<textcolor>FFCCCCCC</textcolor>
 				<align>left</align>
@@ -228,15 +223,15 @@
 				<label>$INFO[Window.Property(tikiskins.extras.rating.tmdb),[B],[/B]]</label>
 				<visible>!String.IsEmpty(Window.Property(tikiskins.extras.rating.tmdb))</visible>
 			</control>
-		</control>
-		<!-- Top 3 Lines Info -->
-		<control type="group">
 			<animation type="WindowOpen" reversible="false">
 				<effect type="fade" start="0" end="100" time="600" tween="sine" delay="200" easing="in" />
 				<effect type="slide" start="0,-550" end="0" time="600" center="auto" delay="200" tween="quadratic" easing="out" />
 			</animation>
-			<top>350</top>
+		</control>
+		<!-- Top 3 Lines Info -->
+		<control type="group">
 			<left>50</left>
+			<top>350</top>
 			<control type="label">
 				<width max="870">auto</width>
 				<height>25</height>
@@ -250,15 +245,10 @@
 				</visible>
 			</control>
 			<control type="grouplist">
-				<visible>
-					!String.Contains(Container(2049).ListItem.Property(tikiskins.extras.name),PLAYBACK) +
-					!String.Contains(Container(2049).ListItem.Property(tikiskins.extras.name),BROWSE)
-				</visible>
 				<top>43</top>
-				<itemgap>0</itemgap>
-				<align>center</align>
-				<orientation>horizontal</orientation>
 				<width max="870">auto</width>
+				<orientation>horizontal</orientation>
+				<align>center</align>
 				<control type="label">
 					<width min="29" max="200">auto</width>
 					<height>25</height>
@@ -299,17 +289,16 @@
 					<label>$INFO[Window.Property(tikiskins.extras.stingers),  •  [B],[/B]]</label>
 					<visible>!String.IsEmpty(Window.Property(tikiskins.extras.stingers))</visible>
 				</control>
+				<visible>
+					!String.Contains(Container(2049).ListItem.Property(tikiskins.extras.name),PLAYBACK) +
+					!String.Contains(Container(2049).ListItem.Property(tikiskins.extras.name),BROWSE)
+				</visible>
 			</control>
 			<control type="grouplist">
-				<visible>
-					String.IsEqual(Window.Property(tikiskins.extras.media_type),movie) +
-					!String.Contains(Container(2049).ListItem.Property(tikiskins.extras.name),PLAYBACK)
-				</visible>
 				<top>88</top>
-				<itemgap>0</itemgap>
-				<align>center</align>
-				<orientation>horizontal</orientation>
 				<width max="870">auto</width>
+				<orientation>horizontal</orientation>
+				<align>center</align>
 				<control type="label">
 					<width min="29" max="420">auto</width>
 					<height>25</height>
@@ -326,17 +315,16 @@
 					<label>$INFO[Window.Property(tikiskins.extras.finish_watching)]</label>
 					<visible>!String.IsEmpty(Window.Property(tikiskins.extras.finish_watching))</visible>
 				</control>
+				<visible>
+					String.IsEqual(Window.Property(tikiskins.extras.media_type),movie) +
+					!String.Contains(Container(2049).ListItem.Property(tikiskins.extras.name),PLAYBACK)
+				</visible>
 			</control>
 			<control type="grouplist">
-				<visible>
-					String.IsEqual(Window.Property(tikiskins.extras.media_type),tvshow) +
-					!String.Contains(Container(2049).ListItem.Property(tikiskins.extras.name),BROWSE)
-				</visible>
 				<top>88</top>
-				<itemgap>0</itemgap>
-				<align>center</align>
-				<orientation>horizontal</orientation>
 				<width max="870">auto</width>
+				<orientation>horizontal</orientation>
+				<align>center</align>
 				<control type="label">
 					<width min="29" max="800">auto</width>
 					<height>25</height>
@@ -369,11 +357,13 @@
 					<label>$INFO[Window.Property(tikiskins.extras.next_aired_episode),  •  ]</label>
 					<visible>!String.IsEmpty(Window.Property(tikiskins.extras.next_aired_episode))</visible>
 				</control>
+				<visible>
+					String.IsEqual(Window.Property(tikiskins.extras.media_type),tvshow) +
+					!String.Contains(Container(2049).ListItem.Property(tikiskins.extras.name),BROWSE)
+				</visible>
 			</control>
 			<!-- Plot -->
 			<control type="textbox">
-				<top>0</top>
-				<left>0</left>
 				<width>880</width>
 				<height>140</height>
 				<font>font14</font>
@@ -386,15 +376,15 @@
 					String.Contains(Container(2049).ListItem.Property(tikiskins.extras.name),BROWSE)
 				</visible>
 			</control>
+			<animation type="WindowOpen" reversible="false">
+				<effect type="fade" start="0" end="100" time="600" tween="sine" delay="200" easing="in" />
+				<effect type="slide" start="0,-550" end="0" time="600" center="auto" delay="200" tween="quadratic" easing="out" />
+			</animation>
 		</control>
 		<!-- Body -->
 		<control type="grouplist">
-			<animation type="WindowOpen" reversible="false">
-				<effect type="fade" start="0" end="100" time="600" tween="sine" delay="200" easing="in" />
-				<effect type="slide" start="0,770" end="0" time="600" center="auto" tween="quadratic" delay="200" easing="out" />
-			</animation>
-			<top>525</top>
 			<left>50</left>
+			<top>500</top>
 			<width>1820</width>
 			<height>770</height>
 			<orientation>vertical</orientation>
@@ -403,7 +393,7 @@
 			<usecontrolcoords>true</usecontrolcoords>
 			<!-- Options -->
 			<control type="group">
-				<height>750</height>
+				<height>470</height>
 				<control type="group">
 					<control type="label">
 						<width max="1160">auto</width>
@@ -414,11 +404,11 @@
 						<aligny>bottom</aligny>
 						<label>[B]$INFO[Window.Property(tikiskins.extras.media_type),[CAPITALIZE],[/CAPITALIZE]] Options[/B] $INFO[Window.Property(tikiskins.extras.actions.number)]</label>
 					</control>
-					<control type="panel" id="2049">
+					<control id="2049" type="list">
 						<pagecontrol>4049</pagecontrol>
 						<top>45</top>
 						<width>1820</width>
-						<height>360</height>
+						<height>80</height>
 						<onup>2061</onup>
 						<ondown>4049</ondown>
 						<viewtype label="">list</viewtype>
@@ -426,20 +416,11 @@
 						<orientation>horizontal</orientation>
 						<itemlayout height="360" width="227">
 							<control type="image">
-								<height>360</height>
 								<width>220</width>
+								<height>80</height>
 								<texture colordiffuse="FF302F2F">white.png</texture>
 							</control>
-							<control type="image">
-								<left>10</left>
-								<top>80</top>
-								<width>200</width>
-								<height>200</height>
-								<aspectratio>scale</aspectratio>
-								<texture>$INFO[ListItem.Property(tikiskins.extras.thumbnail)]</texture>
-							</control>
 							<control type="label">
-								<left>0</left>
 								<top>6</top>
 								<width>224</width>
 								<height>75</height>
@@ -452,23 +433,12 @@
 						</itemlayout>
 						<focusedlayout height="360" width="227">
 							<control type="group">
-								<animation effect="zoom" start="100" end="102" time="100" tween="sine" easing="inout" center="118,180">Focus</animation>
-								<animation effect="zoom" start="102" end="100" time="100" tween="sine" easing="inout" center="118,180">Unfocus</animation>
 								<control type="image">
-									<height>360</height>
 									<width>220</width>
+									<height>80</height>
 									<texture colordiffuse="FFB7B4BB">white.png</texture>
 								</control>
-								<control type="image">
-									<left>10</left>
-									<top>80</top>
-									<width>200</width>
-									<height>200</height>
-									<aspectratio>scale</aspectratio>
-									<texture colordiffuse="FF302F2F">$INFO[ListItem.Property(tikiskins.extras.thumbnail)]</texture>
-								</control>
 								<control type="label">
-									<left>0</left>
 									<top>6</top>
 									<width>224</width>
 									<height>75</height>
@@ -478,10 +448,12 @@
 									<textcolor>FF302F2F</textcolor>
 									<label>$INFO[ListItem.Property(tikiskins.extras.name)]</label>
 								</control>
+								<animation effect="zoom" start="100" end="102" time="100" tween="sine" easing="inout" center="118,180">Focus</animation>
+								<animation effect="zoom" start="102" end="100" time="100" tween="sine" easing="inout" center="118,180">Unfocus</animation>
 							</control>
 						</focusedlayout>
 					</control>
-					<control type="scrollbar" id="4049">
+					<control id="4049" type="scrollbar">
 						<left>5</left>
 						<top>412</top>
 						<width>1810</width>
@@ -496,26 +468,25 @@
 						<visible>Control.IsVisible(2049) + String.IsEqual(Window.Property(tikiskins.extras.enable_scrollbars),true)</visible>
 					</control>
 					<control type="image">
-						<top>200</top>
 						<left>10</left>
+						<top>200</top>
 						<width>25</width>
 						<height>25</height>
-						<visible>[Control.HasFocus(2049) | Control.HasFocus(4040)] + Container(2049).HasPrevious</visible>
 						<texture>arrow_left.png</texture>
+						<visible>[Control.HasFocus(2049) | Control.HasFocus(4040)] + Container(2049).HasPrevious</visible>
 					</control>
 					<control type="image">
-						<top>200</top>
 						<left>1795</left>
+						<top>200</top>
 						<width>25</width>
 						<height>25</height>
-						<visible>[Control.HasFocus(2049) | Control.HasFocus(4040)] + Container(2049).HasNext</visible>
 						<texture>arrow_right.png</texture>
+						<visible>[Control.HasFocus(2049) | Control.HasFocus(4040)] + Container(2049).HasNext</visible>
 					</control>
 				</control>
 			</control>
 			<!-- More From Collection -->
 			<control type="group">
-				<visible>Integer.IsGreater(Container(2062).NumItems,0)</visible>
 				<height>750</height>
 				<control type="group">
 					<control type="label">
@@ -537,16 +508,9 @@
 					<control type="group">
 						<top>45</top>
 						<control type="image">
+							<width>680</width>
 							<height>360</height>
-							<width>933</width>
 							<texture colordiffuse="FF302F2F">white.png</texture>
-							<visible>Integer.IsGreater(Container(2062).NumItems,1)</visible>
-						</control>
-						<control type="image">
-							<height>360</height>
-							<width>1169</width>
-							<texture colordiffuse="FF302F2F">white.png</texture>
-							<visible>Integer.IsGreater(Container(2062).NumItems,2)</visible>
 						</control>
 						<control type="image">
 							<left>6</left>
@@ -559,7 +523,7 @@
 						<control type="textbox">
 							<left>235</left>
 							<top>6</top>
-							<width>218</width>
+							<width>436</width>
 							<height>348</height>
 							<font>font12</font>
 							<align>center</align>
@@ -569,11 +533,11 @@
 							<autoscroll time="1500" delay="6000" repeat="3000">true</autoscroll>
 						</control>
 					</control>
-					<control type="panel" id="2062">
+					<control id="2062" type="list">
 						<pagecontrol>4062</pagecontrol>
+						<left>680</left>
 						<top>45</top>
-						<left>460</left>
-						<width>1378</width>
+						<width>1140</width>
 						<height>360</height>
 						<onup>2049</onup>
 						<ondown>4062</ondown>
@@ -581,6 +545,11 @@
 						<scrolltime>200</scrolltime>
 						<orientation>horizontal</orientation>
 						<itemlayout height="360" width="236">
+							<control type="image">
+								<width>236</width>
+								<height>360</height>
+								<texture colordiffuse="FF302F2F">white.png</texture>
+							</control>
 							<control type="image">
 								<left>6</left>
 								<top>6</top>
@@ -592,8 +561,8 @@
 							<control type="image">
 								<left>6</left>
 								<top>320</top>
-								<height>40</height>
 								<width>224</width>
+								<height>40</height>
 								<texture colordiffuse="FF302F2F">white.png</texture>
 							</control>
 							<control type="label">
@@ -610,8 +579,6 @@
 						</itemlayout>
 						<focusedlayout height="360" width="236">
 							<control type="group">
-								<animation effect="zoom" start="100" end="102" time="100" tween="sine" easing="inout" center="118,180">Focus</animation>
-								<animation effect="zoom" start="102" end="100" time="100" tween="sine" easing="inout" center="118,180">Unfocus</animation>
 								<control type="image">
 									<width>236</width>
 									<height>360</height>
@@ -628,8 +595,8 @@
 								<control type="image">
 									<left>6</left>
 									<top>320</top>
-									<height>40</height>
 									<width>224</width>
+									<height>40</height>
 									<texture colordiffuse="FFB7B4BB">white.png</texture>
 								</control>
 								<control type="label">
@@ -643,10 +610,12 @@
 									<textcolor>FF302F2F</textcolor>
 									<label>$INFO[ListItem.Property(tikiskins.extras.name)]</label>
 								</control>
+								<animation effect="zoom" start="100" end="102" time="100" tween="sine" easing="inout" center="118,180">Focus</animation>
+								<animation effect="zoom" start="102" end="100" time="100" tween="sine" easing="inout" center="118,180">Unfocus</animation>
 							</control>
 						</focusedlayout>
 					</control>
-					<control type="scrollbar" id="4062">
+					<control id="4062" type="scrollbar">
 						<top>412</top>
 						<width>1810</width>
 						<height>15</height>
@@ -660,26 +629,26 @@
 						<visible>Control.IsVisible(2062) + String.IsEqual(Window.Property(tikiskins.extras.enable_scrollbars),true)</visible>
 					</control>
 					<control type="image">
+						<left>686</left>
 						<top>200</top>
-						<left>470</left>
 						<width>25</width>
 						<height>25</height>
-						<visible>[Control.HasFocus(2062) | Control.HasFocus(4062)] + Container(2062).HasPrevious</visible>
 						<texture>arrow_left.png</texture>
+						<visible>[Control.HasFocus(2062) | Control.HasFocus(4062)] + Container(2062).HasPrevious</visible>
 					</control>
 					<control type="image">
-						<top>200</top>
 						<left>1795</left>
+						<top>200</top>
 						<width>25</width>
 						<height>25</height>
-						<visible>[Control.HasFocus(2062) | Control.HasFocus(4062)] + Container(2062).HasNext</visible>
 						<texture>arrow_right.png</texture>
+						<visible>[Control.HasFocus(2062) | Control.HasFocus(4062)] + Container(2062).HasNext</visible>
 					</control>
 				</control>
+				<visible>Integer.IsGreater(Container(2062).NumItems,0)</visible>
 			</control>
 			<!-- Cast -->
 			<control type="group">
-				<visible>Integer.IsGreater(Container(2050).NumItems,0)</visible>
 				<height>750</height>
 				<control type="group">
 					<control type="label">
@@ -698,7 +667,7 @@
 						<label>[B]Cast[/B]  |  [I]$INFO[Container(2050).ListItem.Property(tikiskins.extras.name)]$INFO[Container(2050).ListItem.Property(tikiskins.extras.role), as ][/I]</label>
 						<visible>Control.HasFocus(2050)</visible>
 					</control>
-					<control type="panel" id="2050">
+					<control id="2050" type="list">
 						<pagecontrol>4050</pagecontrol>
 						<top>45</top>
 						<width>1820</width>
@@ -719,12 +688,11 @@
 							<control type="image">
 								<left>6</left>
 								<top>305</top>
-								<height>55</height>
 								<width>224</width>
+								<height>55</height>
 								<texture colordiffuse="FF302F2F">white.png</texture>
 							</control>
 							<control type="label">
-								<animation effect="slide" start="0,0" end="0,13" time="0" condition="String.IsEmpty(ListItem.Property(tikiskins.extras.role))">Conditional</animation>
 								<left>6</left>
 								<top>310</top>
 								<width>226</width>
@@ -734,6 +702,7 @@
 								<aligny>center</aligny>
 								<textcolor>FFB7B4BB</textcolor>
 								<label>$INFO[ListItem.Property(tikiskins.extras.name)]</label>
+								<animation effect="slide" start="0,0" end="0,13" time="0" condition="String.IsEmpty(ListItem.Property(tikiskins.extras.role))">Conditional</animation>
 							</control>
 							<control type="label">
 								<left>6</left>
@@ -750,8 +719,6 @@
 						</itemlayout>
 						<focusedlayout height="360" width="236">
 							<control type="group">
-								<animation effect="zoom" start="100" end="102" time="100" tween="sine" easing="inout" center="118,180">Focus</animation>
-								<animation effect="zoom" start="102" end="100" time="100" tween="sine" easing="inout" center="118,180">Unfocus</animation>
 								<control type="image">
 									<width>236</width>
 									<height>360</height>
@@ -767,12 +734,11 @@
 								<control type="image">
 									<left>6</left>
 									<top>305</top>
-									<height>55</height>
 									<width>224</width>
+									<height>55</height>
 									<texture colordiffuse="FFB7B4BB">white.png</texture>
 								</control>
 								<control type="label">
-									<animation effect="slide" start="0,0" end="0,13" time="0" condition="String.IsEmpty(ListItem.Property(tikiskins.extras.role))">Conditional</animation>
 									<left>6</left>
 									<top>310</top>
 									<width>226</width>
@@ -782,6 +748,7 @@
 									<aligny>center</aligny>
 									<textcolor>FF302F2F</textcolor>
 									<label>$INFO[ListItem.Property(tikiskins.extras.name)]</label>
+									<animation effect="slide" start="0,0" end="0,13" time="0" condition="String.IsEmpty(ListItem.Property(tikiskins.extras.role))">Conditional</animation>
 								</control>
 								<control type="label">
 									<left>6</left>
@@ -795,10 +762,12 @@
 									<label>[I]$INFO[ListItem.Property(tikiskins.extras.role),as ][/I]</label>
 									<visible>!String.IsEmpty(ListItem.Property(tikiskins.extras.role))</visible>
 								</control>
+								<animation effect="zoom" start="100" end="102" time="100" tween="sine" easing="inout" center="118,180">Focus</animation>
+								<animation effect="zoom" start="102" end="100" time="100" tween="sine" easing="inout" center="118,180">Unfocus</animation>
 							</control>
 						</focusedlayout>
 					</control>
-					<control type="scrollbar" id="4050">
+					<control id="4050" type="scrollbar">
 						<left>5</left>
 						<top>412</top>
 						<width>1810</width>
@@ -813,26 +782,26 @@
 						<visible>Control.IsVisible(2050) + String.IsEqual(Window.Property(tikiskins.extras.enable_scrollbars),true)</visible>
 					</control>
 					<control type="image">
-						<top>200</top>
 						<left>10</left>
+						<top>200</top>
 						<width>25</width>
 						<height>25</height>
-						<visible>[Control.HasFocus(2050) | Control.HasFocus(4050)] + Container(2050).HasPrevious</visible>
 						<texture>arrow_left.png</texture>
+						<visible>[Control.HasFocus(2050) | Control.HasFocus(4050)] + Container(2050).HasPrevious</visible>
 					</control>
 					<control type="image">
-						<top>200</top>
 						<left>1795</left>
+						<top>200</top>
 						<width>25</width>
 						<height>25</height>
-						<visible>[Control.HasFocus(2050) | Control.HasFocus(4050)] + Container(2050).HasNext</visible>
 						<texture>arrow_right.png</texture>
+						<visible>[Control.HasFocus(2050) | Control.HasFocus(4050)] + Container(2050).HasNext</visible>
 					</control>
 				</control>
+				<visible>Integer.IsGreater(Container(2050).NumItems,0)</visible>
 			</control>
 			<!-- IMDb Reviews -->
 			<control type="group">
-				<visible>Integer.IsGreater(Container(2052).NumItems,0)</visible>
 				<height>750</height>
 				<control type="group">
 					<control type="label">
@@ -844,11 +813,11 @@
 						<aligny>bottom</aligny>
 						<label>[B]Reviews[/B] $INFO[Window.Property(tikiskins.extras.imdb_reviews.number)]</label>
 					</control>
-					<control type="panel" id="2052">
+					<control id="2052" type="list">
 						<pagecontrol>4052</pagecontrol>
 						<top>45</top>
 						<width>1820</width>
-						<height>360</height>
+						<height>380</height>
 						<onup>2050</onup>
 						<ondown>4052</ondown>
 						<viewtype label="">list</viewtype>
@@ -856,13 +825,13 @@
 						<orientation>horizontal</orientation>
 						<itemlayout height="380" width="590">
 							<control type="image">
-								<height>380</height>
 								<width>570</width>
+								<height>380</height>
 								<texture colordiffuse="FF302F2F">white.png</texture>
 							</control>
 							<control type="textbox">
-								<top>15</top>
 								<left>15</left>
+								<top>15</top>
 								<width>540</width>
 								<height>308</height>
 								<font>font12</font>
@@ -874,28 +843,30 @@
 						</itemlayout>
 						<focusedlayout height="380" width="590">
 							<control type="group">
-								<animation effect="zoom" start="100" end="102" time="100" tween="sine" easing="inout" center="295,190">Focus</animation>
-								<animation effect="zoom" start="102" end="100" time="100" tween="sine" easing="inout" center="295,190">Unfocus</animation>
 								<control type="image">
-									<height>380</height>
 									<width>570</width>
-									<texture colordiffuse="FFB7B4BB">white.png</texture>
+									<height>380</height>
+									<texture colordiffuse="FF302F2F">white.png</texture>
+									<bordertexture colordiffuse="FFB7B4BB">white.png</bordertexture>
+									<bordersize>5</bordersize>
 								</control>
 								<control type="textbox">
-									<top>15</top>
 									<left>15</left>
+									<top>15</top>
 									<width>540</width>
 									<height>308</height>
 									<font>font12</font>
 									<align>center</align>
 									<aligny>top</aligny>
-									<textcolor>FF302F2F</textcolor>
+									<!--textcolor>FFB7B4BB</textcolor-->
 									<label>$INFO[ListItem.Property(tikiskins.extras.text)]</label>
 								</control>
+								<animation effect="zoom" start="100" end="102" time="100" tween="sine" easing="inout" center="295,190">Focus</animation>
+								<animation effect="zoom" start="102" end="100" time="100" tween="sine" easing="inout" center="295,190">Unfocus</animation>
 							</control>
 						</focusedlayout>
 					</control>
-					<control type="scrollbar" id="4052">
+					<control id="4052" type="scrollbar">
 						<top>412</top>
 						<width>1810</width>
 						<height>15</height>
@@ -909,26 +880,26 @@
 						<visible>Control.IsVisible(2052) + String.IsEqual(Window.Property(tikiskins.extras.enable_scrollbars),true)</visible>
 					</control>
 					<control type="image">
-						<top>210</top>
 						<left>10</left>
+						<top>210</top>
 						<width>25</width>
 						<height>25</height>
-						<visible>[Control.HasFocus(2052) | Control.HasFocus(4052)] + Container(2052).HasPrevious</visible>
 						<texture>arrow_left.png</texture>
+						<visible>[Control.HasFocus(2052) | Control.HasFocus(4052)] + Container(2052).HasPrevious</visible>
 					</control>
 					<control type="image">
-						<top>210</top>
 						<left>1795</left>
+						<top>210</top>
 						<width>25</width>
 						<height>25</height>
-						<visible>[Control.HasFocus(2052) | Control.HasFocus(4052)] + Container(2052).HasNext</visible>
 						<texture>arrow_right.png</texture>
+						<visible>[Control.HasFocus(2052) | Control.HasFocus(4052)] + Container(2052).HasNext</visible>
 					</control>
 				</control>
+				<visible>Integer.IsGreater(Container(2052).NumItems,0)</visible>
 			</control>
 			<!-- IMDb Trivia -->
 			<control type="group">
-				<visible>Integer.IsGreater(Container(2053).NumItems,0)</visible>
 				<height>750</height>
 				<control type="group">
 					<control type="label">
@@ -940,11 +911,11 @@
 						<aligny>bottom</aligny>
 						<label>[B]Trivia[/B] $INFO[Window.Property(tikiskins.extras.imdb_trivia.number)]</label>
 					</control>
-					<control type="panel" id="2053">
+					<control id="2053" type="list">
 						<pagecontrol>4053</pagecontrol>
 						<top>45</top>
 						<width>1820</width>
-						<height>360</height>
+						<height>380</height>
 						<onup>2052</onup>
 						<ondown>4053</ondown>
 						<viewtype label="">list</viewtype>
@@ -952,13 +923,13 @@
 						<orientation>horizontal</orientation>
 						<itemlayout height="380" width="590">
 							<control type="image">
-								<height>380</height>
 								<width>570</width>
+								<height>380</height>
 								<texture colordiffuse="FF302F2F">white.png</texture>
 							</control>
 							<control type="textbox">
-								<top>15</top>
 								<left>15</left>
+								<top>15</top>
 								<width>540</width>
 								<height>308</height>
 								<font>font12</font>
@@ -970,28 +941,30 @@
 						</itemlayout>
 						<focusedlayout height="380" width="590">
 							<control type="group">
-								<animation effect="zoom" start="100" end="102" time="100" tween="sine" easing="inout" center="295,190">Focus</animation>
-								<animation effect="zoom" start="102" end="100" time="100" tween="sine" easing="inout" center="295,190">Unfocus</animation>
 								<control type="image">
-									<height>380</height>
 									<width>570</width>
-									<texture colordiffuse="FFB7B4BB">white.png</texture>
+									<height>380</height>
+									<texture colordiffuse="FF302F2F">white.png</texture>
+									<bordertexture colordiffuse="FFB7B4BB">white.png</bordertexture>
+									<bordersize>5</bordersize>
 								</control>
 								<control type="textbox">
-									<top>15</top>
 									<left>15</left>
+									<top>15</top>
 									<width>540</width>
 									<height>308</height>
 									<font>font12</font>
 									<align>center</align>
 									<aligny>top</aligny>
-									<textcolor>FF302F2F</textcolor>
+									<!--textcolor>FFB7B4BB</textcolor-->
 									<label>$INFO[ListItem.Property(tikiskins.extras.text)]</label>
 								</control>
+								<animation effect="zoom" start="100" end="102" time="100" tween="sine" easing="inout" center="295,190">Focus</animation>
+								<animation effect="zoom" start="102" end="100" time="100" tween="sine" easing="inout" center="295,190">Unfocus</animation>
 							</control>
 						</focusedlayout>
 					</control>
-					<control type="scrollbar" id="4053">
+					<control id="4053" type="scrollbar">
 						<top>412</top>
 						<width>1810</width>
 						<height>15</height>
@@ -1005,26 +978,26 @@
 						<visible>Control.IsVisible(2053) + String.IsEqual(Window.Property(tikiskins.extras.enable_scrollbars),true)</visible>
 					</control>
 					<control type="image">
-						<top>210</top>
 						<left>10</left>
+						<top>210</top>
 						<width>25</width>
 						<height>25</height>
-						<visible>[Control.HasFocus(2053) | Control.HasFocus(4053)] + Container(2053).HasPrevious</visible>
 						<texture>arrow_left.png</texture>
+						<visible>[Control.HasFocus(2053) | Control.HasFocus(4053)] + Container(2053).HasPrevious</visible>
 					</control>
 					<control type="image">
-						<top>210</top>
 						<left>1795</left>
+						<top>210</top>
 						<width>25</width>
 						<height>25</height>
-						<visible>[Control.HasFocus(2053) | Control.HasFocus(4053)] + Container(2053).HasNext</visible>
 						<texture>arrow_right.png</texture>
+						<visible>[Control.HasFocus(2053) | Control.HasFocus(4053)] + Container(2053).HasNext</visible>
 					</control>
 				</control>
+				<visible>Integer.IsGreater(Container(2053).NumItems,0)</visible>
 			</control>
 			<!-- IMDb Blunders -->
 			<control type="group">
-				<visible>Integer.IsGreater(Container(2054).NumItems,0)</visible>
 				<height>750</height>
 				<control type="group">
 					<control type="label">
@@ -1036,11 +1009,11 @@
 						<aligny>bottom</aligny>
 						<label>[B]Blunders[/B] $INFO[Window.Property(tikiskins.extras.imdb_blunders.number)]</label>
 					</control>
-					<control type="panel" id="2054">
+					<control id="2054" type="list">
 						<pagecontrol>4054</pagecontrol>
 						<top>45</top>
 						<width>1820</width>
-						<height>360</height>
+						<height>380</height>
 						<onup>2053</onup>
 						<ondown>4054</ondown>
 						<viewtype label="">list</viewtype>
@@ -1048,13 +1021,13 @@
 						<orientation>horizontal</orientation>
 						<itemlayout height="380" width="590">
 							<control type="image">
-								<height>380</height>
 								<width>570</width>
+								<height>380</height>
 								<texture colordiffuse="FF302F2F">white.png</texture>
 							</control>
 							<control type="textbox">
-								<top>15</top>
 								<left>15</left>
+								<top>15</top>
 								<width>540</width>
 								<height>308</height>
 								<font>font12</font>
@@ -1066,28 +1039,30 @@
 						</itemlayout>
 						<focusedlayout height="380" width="590">
 							<control type="group">
-								<animation effect="zoom" start="100" end="102" time="100" tween="sine" easing="inout" center="295,190">Focus</animation>
-								<animation effect="zoom" start="102" end="100" time="100" tween="sine" easing="inout" center="295,190">Unfocus</animation>
 								<control type="image">
-									<height>380</height>
 									<width>570</width>
-									<texture colordiffuse="FFB7B4BB">white.png</texture>
+									<height>380</height>
+									<texture colordiffuse="FF302F2F">white.png</texture>
+									<bordertexture colordiffuse="FFB7B4BB">white.png</bordertexture>
+									<bordersize>5</bordersize>
 								</control>
 								<control type="textbox">
-									<top>15</top>
 									<left>15</left>
+									<top>15</top>
 									<width>540</width>
 									<height>308</height>
 									<font>font12</font>
 									<align>center</align>
 									<aligny>top</aligny>
-									<textcolor>FF302F2F</textcolor>
+									<!--textcolor>FFB7B4BB</textcolor-->
 									<label>$INFO[ListItem.Property(tikiskins.extras.text)]</label>
 								</control>
+								<animation effect="zoom" start="100" end="102" time="100" tween="sine" easing="inout" center="295,190">Focus</animation>
+								<animation effect="zoom" start="102" end="100" time="100" tween="sine" easing="inout" center="295,190">Unfocus</animation>
 							</control>
 						</focusedlayout>
 					</control>
-					<control type="scrollbar" id="4054">
+					<control id="4054" type="scrollbar">
 						<top>412</top>
 						<width>1810</width>
 						<height>15</height>
@@ -1101,26 +1076,26 @@
 						<visible>Control.IsVisible(2054) + String.IsEqual(Window.Property(tikiskins.extras.enable_scrollbars),true)</visible>
 					</control>
 					<control type="image">
-						<top>210</top>
 						<left>10</left>
+						<top>210</top>
 						<width>25</width>
 						<height>25</height>
-						<visible>[Control.HasFocus(2054) | Control.HasFocus(4054)] + Container(2054).HasPrevious</visible>
 						<texture>arrow_left.png</texture>
+						<visible>[Control.HasFocus(2054) | Control.HasFocus(4054)] + Container(2054).HasPrevious</visible>
 					</control>
 					<control type="image">
-						<top>210</top>
 						<left>1795</left>
+						<top>210</top>
 						<width>25</width>
 						<height>25</height>
-						<visible>[Control.HasFocus(2054) | Control.HasFocus(4054)] + Container(2054).HasNext</visible>
 						<texture>arrow_right.png</texture>
+						<visible>[Control.HasFocus(2054) | Control.HasFocus(4054)] + Container(2054).HasNext</visible>
 					</control>
 				</control>
+				<visible>Integer.IsGreater(Container(2054).NumItems,0)</visible>
 			</control>
 			<!-- IMDb Parents Guide -->
 			<control type="group">
-				<visible>Integer.IsGreater(Container(2055).NumItems,0)</visible>
 				<height>750</height>
 				<control type="group">
 					<control type="label">
@@ -1132,10 +1107,10 @@
 						<aligny>bottom</aligny>
 						<label>[B]Parental Guide[/B] $INFO[Window.Property(tikiskins.extras.imdb_parentsguide.number)]</label>
 					</control>
-					<control type="panel" id="2055">
+					<control id="2055" type="list">
 						<top>45</top>
 						<width>1820</width>
-						<height>360</height>
+						<height>380</height>
 						<onup>2054</onup>
 						<ondown>2056</ondown>
 						<viewtype label="">list</viewtype>
@@ -1143,8 +1118,8 @@
 						<orientation>horizontal</orientation>
 						<itemlayout height="360" width="236">
 							<control type="image">
-								<height>360</height>
 								<width>230</width>
+								<height>360</height>
 								<texture colordiffuse="FF302F2F">white.png</texture>
 							</control>
 							<control type="image">
@@ -1180,12 +1155,12 @@
 						</itemlayout>
 						<focusedlayout height="360" width="236">
 							<control type="group">
-								<animation effect="zoom" start="100" end="102" time="100" tween="sine" easing="inout" center="118,180">Focus</animation>
-								<animation effect="zoom" start="102" end="100" time="100" tween="sine" easing="inout" center="118,180">Unfocus</animation>
 								<control type="image">
 									<width>230</width>
 									<height>360</height>
-									<texture colordiffuse="FFB7B4BB">white.png</texture>
+									<texture colordiffuse="FF302F2F">white.png</texture>
+									<bordertexture colordiffuse="FFB7B4BB">white.png</bordertexture>
+									<bordersize>5</bordersize>
 								</control>
 								<control type="image">
 									<left>6</left>
@@ -1193,7 +1168,7 @@
 									<width>224</width>
 									<height>320</height>
 									<aspectratio>scale</aspectratio>
-									<texture colordiffuse="FF302F2F">$INFO[ListItem.Property(tikiskins.extras.thumbnail)]</texture>
+									<texture>$INFO[ListItem.Property(tikiskins.extras.thumbnail)]</texture>
 								</control>
 								<control type="textbox">
 									<left>6</left>
@@ -1203,7 +1178,7 @@
 									<font>font12</font>
 									<align>center</align>
 									<aligny>center</aligny>
-									<textcolor>FF302F2F</textcolor>
+									<textcolor>FFB7B4BB</textcolor>
 									<label>$INFO[ListItem.Property(tikiskins.extras.name)]</label>
 								</control>
 								<control type="textbox">
@@ -1214,17 +1189,19 @@
 									<font>font12</font>
 									<align>center</align>
 									<aligny>center</aligny>
-									<textcolor>FF302F2F</textcolor>
+									<textcolor>FFB7B4BB</textcolor>
 									<label>$INFO[ListItem.Property(tikiskins.extras.ranking)]</label>
 								</control>
+								<animation effect="zoom" start="100" end="102" time="100" tween="sine" easing="inout" center="118,180">Focus</animation>
+								<animation effect="zoom" start="102" end="100" time="100" tween="sine" easing="inout" center="118,180">Unfocus</animation>
 							</control>
 						</focusedlayout>
 					</control>
 				</control>
+				<visible>Integer.IsGreater(Container(2055).NumItems,0)</visible>
 			</control>
 			<!-- IMDb Videos -->
 			<control type="group">
-				<visible>Integer.IsGreater(Container(2056).NumItems,0)</visible>
 				<height>750</height>
 				<control type="group">
 					<control type="label">
@@ -1234,7 +1211,7 @@
 						<textcolor>FFCCCCCC</textcolor>
 						<label>[B]Videos[/B] $INFO[Window.Property(tikiskins.extras.imdb_videos.number)]</label>
 					</control>
-					<control type="panel" id="2056">
+					<control id="2056" type="list">
 						<pagecontrol>4056</pagecontrol>
 						<top>45</top>
 						<width>1180</width>
@@ -1248,16 +1225,16 @@
 							<control type="image">
 								<left>6</left>
 								<top>6</top>
-								<height>348</height>
 								<width>380</width>
+								<height>348</height>
 								<aspectratio>scale</aspectratio>
 								<texture>$INFO[ListItem.Property(tikiskins.extras.thumbnail)]</texture>
 							</control>
 							<control type="image">
 								<left>6</left>
 								<top>280</top>
-								<height>80</height>
 								<width>380</width>
+								<height>80</height>
 								<texture colordiffuse="FF302F2F">white.png</texture>
 							</control>
 							<control type="label">
@@ -1273,8 +1250,6 @@
 						</itemlayout>
 						<focusedlayout height="360" width="392">
 							<control type="group">
-								<animation effect="zoom" start="100" end="102" time="100" tween="sine" easing="inout" center="196,180">Focus</animation>
-								<animation effect="zoom" start="102" end="100" time="100" tween="sine" easing="inout" center="196,180">Unfocus</animation>
 								<control type="image">
 									<width>392</width>
 									<height>360</height>
@@ -1283,16 +1258,16 @@
 								<control type="image">
 									<left>6</left>
 									<top>6</top>
-									<height>348</height>
 									<width>380</width>
+									<height>348</height>
 									<aspectratio>scale</aspectratio>
 									<texture>$INFO[ListItem.Property(tikiskins.extras.thumbnail)]</texture>
 								</control>
 								<control type="image">
 									<left>6</left>
 									<top>280</top>
-									<height>80</height>
 									<width>380</width>
+									<height>80</height>
 									<texture colordiffuse="FFB7B4BB">white.png</texture>
 								</control>
 								<control type="label">
@@ -1305,10 +1280,12 @@
 									<textcolor>FF302F2F</textcolor>
 									<label>$INFO[ListItem.Property(tikiskins.extras.name)]</label>
 								</control>
+								<animation effect="zoom" start="100" end="102" time="100" tween="sine" easing="inout" center="196,180">Focus</animation>
+								<animation effect="zoom" start="102" end="100" time="100" tween="sine" easing="inout" center="196,180">Unfocus</animation>
 							</control>
 						</focusedlayout>
 					</control>
-					<control type="scrollbar" id="4056">
+					<control id="4056" type="scrollbar">
 						<left>5</left>
 						<top>412</top>
 						<width>1810</width>
@@ -1323,26 +1300,26 @@
 						<visible>Control.IsVisible(2056) + String.IsEqual(Window.Property(tikiskins.extras.enable_scrollbars),true)</visible>
 					</control>
 					<control type="image">
-						<top>185</top>
 						<left>10</left>
+						<top>185</top>
 						<width>25</width>
 						<height>25</height>
-						<visible>[Control.HasFocus(2056) | Control.HasFocus(4056)] + Container(2056).HasPrevious</visible>
 						<texture>arrow_left.png</texture>
+						<visible>[Control.HasFocus(2056) | Control.HasFocus(4056)] + Container(2056).HasPrevious</visible>
 					</control>
 					<control type="image">
-						<top>185</top>
 						<left>1795</left>
+						<top>185</top>
 						<width>25</width>
 						<height>25</height>
-						<visible>[Control.HasFocus(2056) | Control.HasFocus(4056)] + Container(2056).HasNext</visible>
 						<texture>arrow_right.png</texture>
+						<visible>[Control.HasFocus(2056) | Control.HasFocus(4056)] + Container(2056).HasNext</visible>
 					</control>
 				</control>
+				<visible>Integer.IsGreater(Container(2056).NumItems,0)</visible>
 			</control>
 			<!-- TMDb Artwork Posters -->
 			<control type="group">
-				<visible>Integer.IsGreater(Container(2057).NumItems,0)</visible>
 				<height>750</height>
 				<control type="group">
 					<control type="label">
@@ -1354,7 +1331,7 @@
 						<aligny>bottom</aligny>
 						<label>[B]Posters[/B] $INFO[Window.Property(tikiskins.extras.tmdb_artwork.posters.number)]</label>
 					</control>
-					<control type="panel" id="2057">
+					<control id="2057" type="list">
 						<pagecontrol>4057</pagecontrol>
 						<top>45</top>
 						<width>1820</width>
@@ -1376,8 +1353,8 @@
 							<control type="image">
 								<left>6</left>
 								<top>320</top>
-								<height>40</height>
 								<width>224</width>
+								<height>40</height>
 								<texture colordiffuse="FF302F2F">white.png</texture>
 							</control>
 							<control type="label">
@@ -1394,8 +1371,6 @@
 						</itemlayout>
 						<focusedlayout height="360" width="236">
 							<control type="group">
-								<animation effect="zoom" start="100" end="102" time="100" tween="sine" easing="inout" center="118,180">Focus</animation>
-								<animation effect="zoom" start="102" end="100" time="100" tween="sine" easing="inout" center="118,180">Unfocus</animation>
 								<control type="image">
 									<width>236</width>
 									<height>360</height>
@@ -1412,8 +1387,8 @@
 								<control type="image">
 									<left>6</left>
 									<top>320</top>
-									<height>40</height>
 									<width>224</width>
+									<height>40</height>
 									<texture colordiffuse="FFB7B4BB">white.png</texture>
 								</control>
 								<control type="label">
@@ -1427,10 +1402,12 @@
 									<textcolor>FF302F2F</textcolor>
 									<label>$INFO[ListItem.Property(tikiskins.extras.name)]</label>
 								</control>
+								<animation effect="zoom" start="100" end="102" time="100" tween="sine" easing="inout" center="118,180">Focus</animation>
+								<animation effect="zoom" start="102" end="100" time="100" tween="sine" easing="inout" center="118,180">Unfocus</animation>
 							</control>
 						</focusedlayout>
 					</control>
-					<control type="scrollbar" id="4057">
+					<control id="4057" type="scrollbar">
 						<left>5</left>
 						<top>412</top>
 						<width>1810</width>
@@ -1445,26 +1422,26 @@
 						<visible>Control.IsVisible(2057) + String.IsEqual(Window.Property(tikiskins.extras.enable_scrollbars),true)</visible>
 					</control>
 					<control type="image">
-						<top>200</top>
 						<left>10</left>
+						<top>200</top>
 						<width>25</width>
 						<height>25</height>
-						<visible>[Control.HasFocus(2057) | Control.HasFocus(4057)] + Container(2057).HasPrevious</visible>
 						<texture>arrow_left.png</texture>
+						<visible>[Control.HasFocus(2057) | Control.HasFocus(4057)] + Container(2057).HasPrevious</visible>
 					</control>
 					<control type="image">
-						<top>200</top>
 						<left>1795</left>
+						<top>200</top>
 						<width>25</width>
 						<height>25</height>
-						<visible>[Control.HasFocus(2057) | Control.HasFocus(4057)] + Container(2057).HasNext</visible>
 						<texture>arrow_right.png</texture>
+						<visible>[Control.HasFocus(2057) | Control.HasFocus(4057)] + Container(2057).HasNext</visible>
 					</control>
 				</control>
+				<visible>Integer.IsGreater(Container(2057).NumItems,0)</visible>
 			</control>
 			<!-- TMDb Artwork Fanart -->
 			<control type="group">
-				<visible>Integer.IsGreater(Container(2058).NumItems,0)</visible>
 				<height>750</height>
 				<control type="group">
 					<control type="label">
@@ -1476,7 +1453,7 @@
 						<aligny>bottom</aligny>
 						<label>[B]Fanart[/B] $INFO[Window.Property(tikiskins.extras.tmdb_artwork.backdrops.number)]</label>
 					</control>
-					<control type="panel" id="2058">
+					<control id="2058" type="list">
 						<pagecontrol>4058</pagecontrol>
 						<top>45</top>
 						<width>1820</width>
@@ -1490,16 +1467,16 @@
 							<control type="image">
 								<left>6</left>
 								<top>6</top>
-								<height>368</height>
 								<width>578</width>
+								<height>368</height>
 								<aspectratio>scale</aspectratio>
 								<texture>$INFO[ListItem.Property(tikiskins.extras.thumbnail)]</texture>
 							</control>
 							<control type="image">
 								<left>6</left>
 								<top>320</top>
-								<height>60</height>
 								<width>578</width>
+								<height>60</height>
 								<texture colordiffuse="FF302F2F">white.png</texture>
 							</control>
 							<control type="label">
@@ -1516,8 +1493,6 @@
 						</itemlayout>
 						<focusedlayout height="380" width="590">
 							<control type="group">
-								<animation effect="zoom" start="100" end="102" time="100" tween="sine" easing="inout" center="295,190">Focus</animation>
-								<animation effect="zoom" start="102" end="100" time="100" tween="sine" easing="inout" center="295,190">Unfocus</animation>
 								<control type="image">
 									<width>590</width>
 									<height>380</height>
@@ -1526,15 +1501,15 @@
 								<control type="image">
 									<left>6</left>
 									<top>6</top>
-									<height>368</height>
 									<width>578</width>
+									<height>368</height>
 									<aspectratio>scale</aspectratio>
 									<texture>$INFO[ListItem.Property(tikiskins.extras.thumbnail)]</texture>
 								</control>
 								<control type="image">
 									<top>320</top>
-									<height>60</height>
 									<width>590</width>
+									<height>60</height>
 									<texture colordiffuse="FFB7B4BB">white.png</texture>
 								</control>
 								<control type="label">
@@ -1548,10 +1523,12 @@
 									<textcolor>FF302F2F</textcolor>
 									<label>$INFO[ListItem.Property(tikiskins.extras.name)]</label>
 								</control>
+								<animation effect="zoom" start="100" end="102" time="100" tween="sine" easing="inout" center="295,190">Focus</animation>
+								<animation effect="zoom" start="102" end="100" time="100" tween="sine" easing="inout" center="295,190">Unfocus</animation>
 							</control>
 						</focusedlayout>
 					</control>
-					<control type="scrollbar" id="4058">
+					<control id="4058" type="scrollbar">
 						<left>5</left>
 						<top>412</top>
 						<width>1810</width>
@@ -1566,26 +1543,26 @@
 						<visible>Control.IsVisible(2058) + String.IsEqual(Window.Property(tikiskins.extras.enable_scrollbars),true)</visible>
 					</control>
 					<control type="image">
-						<top>200</top>
 						<left>10</left>
+						<top>200</top>
 						<width>25</width>
 						<height>25</height>
-						<visible>[Control.HasFocus(2058) | Control.HasFocus(4058)] + Container(2058).HasPrevious</visible>
 						<texture>arrow_left.png</texture>
+						<visible>[Control.HasFocus(2058) | Control.HasFocus(4058)] + Container(2058).HasPrevious</visible>
 					</control>
 					<control type="image">
-						<top>200</top>
 						<left>1795</left>
+						<top>200</top>
 						<width>25</width>
 						<height>25</height>
-						<visible>[Control.HasFocus(2058) | Control.HasFocus(4058)] + Container(2058).HasNext</visible>
 						<texture>arrow_right.png</texture>
+						<visible>[Control.HasFocus(2058) | Control.HasFocus(4058)] + Container(2058).HasNext</visible>
 					</control>
 				</control>
+				<visible>Integer.IsGreater(Container(2058).NumItems,0)</visible>
 			</control>
 			<!-- Recommended -->
 			<control type="group">
-				<visible>Integer.IsGreater(Container(2051).NumItems,0)</visible>
 				<height>750</height>
 				<control type="group">
 					<control type="label">
@@ -1604,7 +1581,7 @@
 						<label>[B]Recommended[/B]  |  [I]$INFO[Container(2051).ListItem.Property(tikiskins.extras.name)] • $INFO[Container(2051).ListItem.Property(tikiskins.extras.release_date)] • $INFO[Container(2051).ListItem.Property(tikiskins.extras.vote_average)][/I]</label>
 						<visible>Control.HasFocus(2051)</visible>
 					</control>
-					<control type="panel" id="2051">
+					<control id="2051" type="list">
 						<pagecontrol>4051</pagecontrol>
 						<top>45</top>
 						<width>1820</width>
@@ -1626,8 +1603,8 @@
 							<control type="image">
 								<left>6</left>
 								<top>320</top>
-								<height>40</height>
 								<width>224</width>
+								<height>40</height>
 								<texture colordiffuse="FF302F2F">white.png</texture>
 							</control>
 							<control type="label">
@@ -1644,8 +1621,6 @@
 						</itemlayout>
 						<focusedlayout height="360" width="236">
 							<control type="group">
-								<animation effect="zoom" start="100" end="102" time="100" tween="sine" easing="inout" center="118,180">Focus</animation>
-								<animation effect="zoom" start="102" end="100" time="100" tween="sine" easing="inout" center="118,180">Unfocus</animation>
 								<control type="image">
 									<width>236</width>
 									<height>360</height>
@@ -1662,8 +1637,8 @@
 								<control type="image">
 									<left>6</left>
 									<top>320</top>
-									<height>40</height>
 									<width>224</width>
+									<height>40</height>
 									<texture colordiffuse="FFB7B4BB">white.png</texture>
 								</control>
 								<control type="label">
@@ -1677,10 +1652,12 @@
 									<textcolor>FF302F2F</textcolor>
 									<label>$INFO[ListItem.Property(tikiskins.extras.name)]</label>
 								</control>
+								<animation effect="zoom" start="100" end="102" time="100" tween="sine" easing="inout" center="118,180">Focus</animation>
+								<animation effect="zoom" start="102" end="100" time="100" tween="sine" easing="inout" center="118,180">Unfocus</animation>
 							</control>
 						</focusedlayout>
 					</control>
-					<control type="scrollbar" id="4051">
+					<control id="4051" type="scrollbar">
 						<left>5</left>
 						<top>412</top>
 						<width>1810</width>
@@ -1695,26 +1672,26 @@
 						<visible>Control.IsVisible(2051) + String.IsEqual(Window.Property(tikiskins.extras.enable_scrollbars),true)</visible>
 					</control>
 					<control type="image">
-						<top>200</top>
 						<left>10</left>
+						<top>200</top>
 						<width>25</width>
 						<height>25</height>
-						<visible>[Control.HasFocus(2051) | Control.HasFocus(4051)] + Container(2051).HasPrevious</visible>
 						<texture>arrow_left.png</texture>
+						<visible>[Control.HasFocus(2051) | Control.HasFocus(4051)] + Container(2051).HasPrevious</visible>
 					</control>
 					<control type="image">
-						<top>200</top>
 						<left>1795</left>
+						<top>200</top>
 						<width>25</width>
 						<height>25</height>
-						<visible>[Control.HasFocus(2051) | Control.HasFocus(4051)] + Container(2051).HasNext</visible>
 						<texture>arrow_right.png</texture>
+						<visible>[Control.HasFocus(2051) | Control.HasFocus(4051)] + Container(2051).HasNext</visible>
 					</control>
 				</control>
+				<visible>Integer.IsGreater(Container(2051).NumItems,0)</visible>
 			</control>
 			<!-- More From Year -->
 			<control type="group">
-				<visible>Integer.IsGreater(Container(2059).NumItems,0)</visible>
 				<height>750</height>
 				<control type="group">
 					<control type="label">
@@ -1733,7 +1710,7 @@
 						<label>[B]More from $INFO[Window.Property(tikiskins.extras.year)][/B]  |  [I]$INFO[Container(2059).ListItem.Property(tikiskins.extras.name)] • $INFO[Container(2059).ListItem.Property(tikiskins.extras.release_date)] • $INFO[Container(2059).ListItem.Property(tikiskins.extras.vote_average)][/I]</label>
 						<visible>Control.HasFocus(2059)</visible>
 					</control>
-					<control type="panel" id="2059">
+					<control id="2059" type="list">
 						<pagecontrol>4059</pagecontrol>
 						<top>45</top>
 						<width>1820</width>
@@ -1755,8 +1732,8 @@
 							<control type="image">
 								<left>6</left>
 								<top>320</top>
-								<height>40</height>
 								<width>224</width>
+								<height>40</height>
 								<texture colordiffuse="FF302F2F">white.png</texture>
 							</control>
 							<control type="label">
@@ -1773,8 +1750,6 @@
 						</itemlayout>
 						<focusedlayout height="360" width="236">
 							<control type="group">
-								<animation effect="zoom" start="100" end="102" time="100" tween="sine" easing="inout" center="118,180">Focus</animation>
-								<animation effect="zoom" start="102" end="100" time="100" tween="sine" easing="inout" center="118,180">Unfocus</animation>
 								<control type="image">
 									<width>236</width>
 									<height>360</height>
@@ -1791,8 +1766,8 @@
 								<control type="image">
 									<left>6</left>
 									<top>320</top>
-									<height>40</height>
 									<width>224</width>
+									<height>40</height>
 									<texture colordiffuse="FFB7B4BB">white.png</texture>
 								</control>
 								<control type="label">
@@ -1806,10 +1781,12 @@
 									<textcolor>FF302F2F</textcolor>
 									<label>$INFO[ListItem.Property(tikiskins.extras.name)]</label>
 								</control>
+								<animation effect="zoom" start="100" end="102" time="100" tween="sine" easing="inout" center="118,180">Focus</animation>
+								<animation effect="zoom" start="102" end="100" time="100" tween="sine" easing="inout" center="118,180">Unfocus</animation>
 							</control>
 						</focusedlayout>
 					</control>
-					<control type="scrollbar" id="4059">
+					<control id="4059" type="scrollbar">
 						<left>5</left>
 						<top>412</top>
 						<width>1810</width>
@@ -1824,26 +1801,26 @@
 						<visible>Control.IsVisible(2059) + String.IsEqual(Window.Property(tikiskins.extras.enable_scrollbars),true)</visible>
 					</control>
 					<control type="image">
-						<top>200</top>
 						<left>10</left>
+						<top>200</top>
 						<width>25</width>
 						<height>25</height>
-						<visible>[Control.HasFocus(2059) | Control.HasFocus(4059)] + Container(2059).HasPrevious</visible>
 						<texture>arrow_left.png</texture>
+						<visible>[Control.HasFocus(2059) | Control.HasFocus(4059)] + Container(2059).HasPrevious</visible>
 					</control>
 					<control type="image">
-						<top>200</top>
 						<left>1795</left>
+						<top>200</top>
 						<width>25</width>
 						<height>25</height>
-						<visible>[Control.HasFocus(2059) | Control.HasFocus(4059)] + Container(2059).HasNext</visible>
 						<texture>arrow_right.png</texture>
+						<visible>[Control.HasFocus(2059) | Control.HasFocus(4059)] + Container(2059).HasNext</visible>
 					</control>
 				</control>
+				<visible>Integer.IsGreater(Container(2059).NumItems,0)</visible>
 			</control>
 			<!-- More From Genres -->
 			<control type="group">
-				<visible>Integer.IsGreater(Container(2060).NumItems,0)</visible>
 				<height>750</height>
 				<control type="group">
 					<control type="label">
@@ -1862,7 +1839,7 @@
 						<label>[B]More from $INFO[Window.Property(tikiskins.extras.genre)][/B]  |  [I]$INFO[Container(2060).ListItem.Property(tikiskins.extras.name)] • $INFO[Container(2060).ListItem.Property(tikiskins.extras.release_date)] • $INFO[Container(2060).ListItem.Property(tikiskins.extras.vote_average)][/I]</label>
 						<visible>Control.HasFocus(2060)</visible>
 					</control>
-					<control type="panel" id="2060">
+					<control id="2060" type="list">
 						<pagecontrol>4060</pagecontrol>
 						<top>45</top>
 						<width>1820</width>
@@ -1884,8 +1861,8 @@
 							<control type="image">
 								<left>6</left>
 								<top>320</top>
-								<height>40</height>
 								<width>224</width>
+								<height>40</height>
 								<texture colordiffuse="FF302F2F">white.png</texture>
 							</control>
 							<control type="label">
@@ -1902,8 +1879,6 @@
 						</itemlayout>
 						<focusedlayout height="360" width="236">
 							<control type="group">
-								<animation effect="zoom" start="100" end="102" time="100" tween="sine" easing="inout" center="118,180">Focus</animation>
-								<animation effect="zoom" start="102" end="100" time="100" tween="sine" easing="inout" center="118,180">Unfocus</animation>
 								<control type="image">
 									<width>236</width>
 									<height>360</height>
@@ -1920,8 +1895,8 @@
 								<control type="image">
 									<left>6</left>
 									<top>320</top>
-									<height>40</height>
 									<width>224</width>
+									<height>40</height>
 									<texture colordiffuse="FFB7B4BB">white.png</texture>
 								</control>
 								<control type="label">
@@ -1935,10 +1910,12 @@
 									<textcolor>FF302F2F</textcolor>
 									<label>$INFO[ListItem.Property(tikiskins.extras.name)]</label>
 								</control>
+								<animation effect="zoom" start="100" end="102" time="100" tween="sine" easing="inout" center="118,180">Focus</animation>
+								<animation effect="zoom" start="102" end="100" time="100" tween="sine" easing="inout" center="118,180">Unfocus</animation>
 							</control>
 						</focusedlayout>
 					</control>
-					<control type="scrollbar" id="4060">
+					<control id="4060" type="scrollbar">
 						<left>5</left>
 						<top>412</top>
 						<width>1810</width>
@@ -1953,26 +1930,26 @@
 						<visible>Control.IsVisible(2060) + String.IsEqual(Window.Property(tikiskins.extras.enable_scrollbars),true)</visible>
 					</control>
 					<control type="image">
-						<top>200</top>
 						<left>10</left>
+						<top>200</top>
 						<width>25</width>
 						<height>25</height>
-						<visible>[Control.HasFocus(2060) | Control.HasFocus(4060)] + Container(2060).HasPrevious</visible>
 						<texture>arrow_left.png</texture>
+						<visible>[Control.HasFocus(2060) | Control.HasFocus(4060)] + Container(2060).HasPrevious</visible>
 					</control>
 					<control type="image">
-						<top>200</top>
 						<left>1795</left>
+						<top>200</top>
 						<width>25</width>
 						<height>25</height>
-						<visible>[Control.HasFocus(2060) | Control.HasFocus(4060)] + Container(2060).HasNext</visible>
 						<texture>arrow_right.png</texture>
+						<visible>[Control.HasFocus(2060) | Control.HasFocus(4060)] + Container(2060).HasNext</visible>
 					</control>
 				</control>
+				<visible>Integer.IsGreater(Container(2060).NumItems,0)</visible>
 			</control>
 			<!-- More From Networks -->
 			<control type="group">
-				<visible>Integer.IsGreater(Container(2061).NumItems,0)</visible>
 				<height>750</height>
 				<control type="group">
 					<control type="label">
@@ -1991,7 +1968,7 @@
 						<label>[B]More from $INFO[Window.Property(tikiskins.extras.network)][/B]  |  [I]$INFO[Container(2061).ListItem.Property(tikiskins.extras.name)] • $INFO[Container(2061).ListItem.Property(tikiskins.extras.release_date)] • $INFO[Container(2061).ListItem.Property(tikiskins.extras.vote_average)][/I]</label>
 						<visible>Control.HasFocus(2061)</visible>
 					</control>
-					<control type="panel" id="2061">
+					<control id="2061" type="list">
 						<pagecontrol>4061</pagecontrol>
 						<top>45</top>
 						<width>1820</width>
@@ -2013,8 +1990,8 @@
 							<control type="image">
 								<left>6</left>
 								<top>320</top>
-								<height>40</height>
 								<width>224</width>
+								<height>40</height>
 								<texture colordiffuse="FF302F2F">white.png</texture>
 							</control>
 							<control type="label">
@@ -2031,8 +2008,6 @@
 						</itemlayout>
 						<focusedlayout height="360" width="236">
 							<control type="group">
-								<animation effect="zoom" start="100" end="102" time="100" tween="sine" easing="inout" center="118,180">Focus</animation>
-								<animation effect="zoom" start="102" end="100" time="100" tween="sine" easing="inout" center="118,180">Unfocus</animation>
 								<control type="image">
 									<width>236</width>
 									<height>360</height>
@@ -2049,8 +2024,8 @@
 								<control type="image">
 									<left>6</left>
 									<top>320</top>
-									<height>40</height>
 									<width>224</width>
+									<height>40</height>
 									<texture colordiffuse="FFB7B4BB">white.png</texture>
 								</control>
 								<control type="label">
@@ -2064,10 +2039,12 @@
 									<textcolor>FF302F2F</textcolor>
 									<label>$INFO[ListItem.Property(tikiskins.extras.name)]</label>
 								</control>
+								<animation effect="zoom" start="100" end="102" time="100" tween="sine" easing="inout" center="118,180">Focus</animation>
+								<animation effect="zoom" start="102" end="100" time="100" tween="sine" easing="inout" center="118,180">Unfocus</animation>
 							</control>
 						</focusedlayout>
 					</control>
-					<control type="scrollbar" id="4061">
+					<control id="4061" type="scrollbar">
 						<left>5</left>
 						<top>412</top>
 						<width>1810</width>
@@ -2082,25 +2059,30 @@
 						<visible>Control.IsVisible(2061) + String.IsEqual(Window.Property(tikiskins.extras.enable_scrollbars),true)</visible>
 					</control>
 					<control type="image">
-						<top>200</top>
 						<left>10</left>
+						<top>200</top>
 						<width>25</width>
 						<height>25</height>
-						<visible>[Control.HasFocus(2061) | Control.HasFocus(4061)] + Container(2061).HasPrevious</visible>
 						<texture>arrow_left.png</texture>
+						<visible>[Control.HasFocus(2061) | Control.HasFocus(4061)] + Container(2061).HasPrevious</visible>
 					</control>
 					<control type="image">
-						<top>200</top>
 						<left>1795</left>
+						<top>200</top>
 						<width>25</width>
 						<height>25</height>
-						<visible>[Control.HasFocus(2061) | Control.HasFocus(4061)] + Container(2061).HasNext</visible>
 						<texture>arrow_right.png</texture>
+						<visible>[Control.HasFocus(2061) | Control.HasFocus(4061)] + Container(2061).HasNext</visible>
 					</control>
 				</control>
+				<visible>Integer.IsGreater(Container(2061).NumItems,0)</visible>
 			</control>
+			<animation type="WindowOpen" reversible="false">
+				<effect type="fade" start="0" end="100" time="600" tween="sine" delay="200" easing="in" />
+				<effect type="slide" start="0,770" end="0" time="600" center="auto" tween="quadratic" delay="200" easing="out" />
+			</animation>
 		</control>
-		<control type="image" id="201">
+		<control id="201" type="image">
 			<description>Dummy load of Original Quality Image</description>
 			<left>-1000</left>
 			<top>-1000</top>

@@ -1,10 +1,10 @@
-from threading import Thread
+from concurrent.futures import ThreadPoolExecutor
 from caches import watched_cache as ws
 from indexers.mdblist_api import mdbl_get_my_calendar, mdblist_watchlist
 from indexers.metadata import art_infodict, episode_infodict, info_tagger, season_episodes_meta, tvshow_meta
 from indexers.trakt_api import trakt_anime_calendar, trakt_fetch_collection_watchlist, trakt_get_my_anime_calendar, trakt_get_my_calendar
 from modules import kodi_utils, settings
-from modules.utils import TaskPool, adjust_premiered_date, date_difference, get_datetime, get_next_episode_pointer, make_day, title_key
+from modules.utils import adjust_premiered_date, date_difference, get_datetime, get_next_episode_pointer, make_day, title_key
 # logger = kodi_utils.logger
 
 KODI_VERSION, make_cast_list = kodi_utils.get_kodi_version(), kodi_utils.make_cast_list
@@ -25,6 +25,7 @@ class Episodes:
 		self.items = []
 		self.append = self.items.append
 		self.current_date = get_datetime()
+		self.date_str = str(self.current_date)
 		self.adjust_hours = settings.date_offset()
 		self.meta_user_info = settings.metadata_user_info()
 		self.watched_indicators = settings.watched_indicators()
@@ -47,7 +48,7 @@ class Episodes:
 	def build_episode_content(self, position, ep_data):
 		try:
 			ep_data_get = ep_data.get
-			meta = tvshow_meta('trakt_dict', ep_data_get('media_ids'), self.meta_user_info, self.current_date)
+			meta = tvshow_meta(ep_data, self.meta_user_info, self.current_date)
 			meta_get = meta.get
 			if not meta: return
 			if self.list_type.startswith('next_episode'):
@@ -120,18 +121,18 @@ class Episodes:
 			if not unaired:
 				if progress != '0' or resumetime != '0': cm_append((
 					self.cm_sort['mark'], clearprog_str, run_plugin % build_url({
-						'mode': 'watched_unwatched_erase_bookmark', 'mediatype': 'episode',
-						'tmdb_id': tmdb_id, 'season': season, 'episode': episode, 'refresh': 'true'
+						'mode': 'erase_bookmark', 'mediatype': 'episode', 'refresh': 'true',
+						'tmdb_id': tmdb_id, 'season': season, 'episode': episode
 				})))
 				if playcount: cm_append((
 					self.cm_sort['mark'], unwatched_str % self.watched_title, run_plugin % build_url({
-						'mode': 'mark_as_watched_unwatched_episode', 'action': 'mark_as_unwatched', 'year': year,
-						'tmdb_id': tmdb_id, 'tvdb_id': tvdb_id, 'season': season, 'episode': episode, 'title': title
+						'mode': 'mark_episode', 'action': 'mark_as_unwatched', 'year': year, 'title': title,
+						'tmdb_id': tmdb_id, 'tvdb_id': tvdb_id, 'season': season, 'episode': episode
 				})))
 				else: cm_append((
 					self.cm_sort['mark'], watched_str % self.watched_title, run_plugin % build_url({
-						'mode': 'mark_as_watched_unwatched_episode', 'action': 'mark_as_watched', 'year': year,
-						'tmdb_id': tmdb_id, 'tvdb_id': tvdb_id, 'season': season, 'episode': episode,  'title': title
+						'mode': 'mark_episode', 'action': 'mark_as_watched', 'year': year, 'title': title,
+						'tmdb_id': tmdb_id, 'tvdb_id': tvdb_id, 'season': season, 'episode': episode
 				})))
 			if self.watched_indicators == 1: cm_append((
 				self.cm_sort['trakt'], traktmanager_str, run_plugin % build_url({
@@ -192,17 +193,18 @@ class Episodes:
 		return ''.join([title_string.upper(), seas_ep, ep_name])
 
 class Menu(Episodes):
-	def worker(self):
-		for i in TaskPool().tasks_enumerate(self.build_episode_content, self.list, Thread): i.join()
+	def build_episode_results(self):
+		with ThreadPoolExecutor(int(kodi_utils.get_setting('max_threads', '10'))) as tpe:
+			for i in enumerate(self.list, 1): tpe.submit(self.build_episode_content, *i)
 		if self.list_type.startswith('next_episode'): self._sort_next_episode()
 		elif self.list_type in ('trakt_calendar', 'trakt_recently_aired'): self._sort_calendar()
 		else: self.items.sort(key=lambda k: int(k[1].getProperty('pov_sort_order')))
 		return self.items
 
 	def run(self):
-		__handle__ = int(kodi_utils.argv1())
+		handle = int(kodi_utils.argv1())
 		params_get = self.params.get
-		view_type, content_type = 'view.episodes_lists', 'episodes'
+		worker, view_type, content_type = self.build_episode_results, 'view.episodes_lists', 'episodes'
 		sort_type, category = 'unsorted', ls(params_get('name'))
 		mode = params_get('mode')
 		func = next((i for key, i in {
@@ -214,16 +216,15 @@ class Menu(Episodes):
 			'anime_calendar': self._setup_anime_calendar
 		}.items() if key in mode), None)
 		if callable(func): func(params_get)
-		if self.list: kodi_utils.add_items(__handle__, self.worker())
-		kodi_utils.set_category(__handle__, category)
-		kodi_utils.set_sort_method(__handle__, sort_type)
-		kodi_utils.set_content(__handle__, content_type)
-		kodi_utils.end_directory(__handle__, False)
+		if self.list: kodi_utils.add_items(handle, worker())
+		kodi_utils.set_category(handle, category)
+		kodi_utils.set_sort_method(handle, sort_type)
+		kodi_utils.set_content(handle, content_type)
+		kodi_utils.end_directory(handle, False)
 		kodi_utils.set_view_mode(view_type, content_type, self.is_widget)
 		if not self.is_widget and self.list_type == 'trakt_calendar' and self.calendar_focus_today:
-			current_date = str(self.current_date)
 			labels = enumerate((i[1].getProperty('pov_first_aired') for i in self.items), 1)
-			index = next((i for i, x in labels if x in current_date), None)
+			index = next((i for i, x in labels if x in self.date_str), None)
 		else: index = False
 		if index: kodi_utils.focus_index(index)
 
@@ -246,13 +247,13 @@ class Menu(Episodes):
 		self.nextep_unaired_color = nextep_disp_settings['unaired_color']
 		if self.watched_indicators not in (1, 2) or not self.nextep_settings['include_unwatched']: return
 		def _process(item):
-			if not isinstance(item, dict): return {}
-			if 'media_ids' in item: return item['media_ids']
-			return {'tmdb': item.get('id'), 'imdb': item.get('imdb_id')}
+			if not isinstance(item, dict): return None
+			if 'show' in item: return item['show']['ids'].get('tmdb')
+			return item.get('id')
 		try:
 			if self.watched_indicators == 1: items = trakt_fetch_collection_watchlist('watchlist', 'tvshow')
 			if self.watched_indicators == 2: items = mdblist_watchlist('shows', 'all')
-			self.list.extend({'media_ids': _process(i), 'season': 1, 'episode': 0, 'unwatched': True} for i in items)
+			self.list.extend({'id': _process(i), 'season': 1, 'episode': 0, 'unwatched': True} for i in items)
 		except: pass
 
 	def _setup_calendar_display(self):
@@ -288,7 +289,7 @@ class Menu(Episodes):
 			if sort_key == 'pov_name': return title_key_function(function, self.ignore_articles)
 			return function
 		def aired_today(item):
-			return str(item.getProperty('pov_first_aired')) == str(self.current_date)
+			return item.getProperty('pov_first_aired') == self.date_str
 		sort_key, sort_direction = self.nextep_settings['sort_key'], self.nextep_settings['sort_direction']
 		sort_airing_today_to_top = self.nextep_settings['sort_airing_today_to_top']
 		self.items.sort(key=lambda k: func(k[1].getProperty(sort_key)), reverse=sort_direction)

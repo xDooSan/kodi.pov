@@ -13,7 +13,7 @@ class PremiumizeAPI:
 	defaults_to_cloud = False
 
 	def __init__(self):
-		self.timeout = int(kodi_utils.get_setting('scrapers_timeout') or 10)
+		self.timeout = int(kodi_utils.get_setting('scrapers_timeout') or timeout)
 		self.token = kodi_utils.get_setting('pm.token')
 
 	def api(self, method, path, **kwargs):
@@ -21,7 +21,7 @@ class PremiumizeAPI:
 		try: response = session.request(method, base_url + path, **kwargs, headers=headers, timeout=self.timeout)
 		except session.CUSTOM_ERRORS: return kodi_utils.notification('timeout: %s' % __name__)
 		if not response.ok: kodi_utils.logger('', f"{__name__}, {response.reason}\n{response.url}")
-		if bool(response.content) and 'json' in response.headers.get('Content-Type', ''):
+		if 'json' in response.headers.get('Content-Type', '') and bool(response.content):
 			return response.json()
 		return response.text
 
@@ -29,13 +29,12 @@ class PremiumizeAPI:
 		return {'Authorization': 'Bearer %s' % self.token}
 
 	def days_remaining(self):
-		from datetime import datetime, timezone
-		try:
-			account_info = self.account_info()
-			expires = datetime.fromtimestamp(account_info['premium_until'], tz=timezone.utc)
-			days = (expires - datetime.now(timezone.utc)).days
-		except: days = None
-		return days
+		from datetime import datetime
+		account_info = self.account_info()
+		if not account_info or not account_info.get('premium_until'): return
+		now = datetime.now().astimezone()
+		expires = datetime.fromtimestamp(account_info['premium_until'], tz=now.tzinfo)
+		return (expires.date() - now.date()).days
 
 	def account_info(self):
 		path = '/api/account/info'
@@ -98,8 +97,8 @@ class PremiumizeAPI:
 	def get_item_details(self, item_id):
 		string = 'pov_pm_item_details_%s' % item_id
 		path = '/api/item/details'
-		data = {'id': item_id}
-		return cache_object(lambda p: self.api('post', p, data=data), string, path, 24)
+		params = {'id': item_id}
+		return cache_object(lambda p: self.api('get', p, params=params), string, path, 24)
 
 	def parse_magnet_pack(self, magnet_url, info_hash):
 		from modules.source_utils import supported_video_extensions

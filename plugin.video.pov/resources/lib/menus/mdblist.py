@@ -161,24 +161,24 @@ class MdblistBuilder(list_helper.BaseMediaListBuilder):
 	def fetch_results(self):
 		return mdblist_api.get_mdbl_list_contents(self.list_type, self.list_id)
 
-	def process_media_types(self, queue, process_list):
-		movies, tvshows = Movies({'id_type': 'trakt_dict'}), TVShows({'id_type': 'trakt_dict'})
-		episodes, seasons = Episodes({'id_type': 'trakt_dict'}), Seasons({'id_type': 'trakt_dict'})
-		for idx, tag in enumerate(process_list, 1):
-			mtype = tag['mediatype']
-			if   mtype == 'movie':
-				queue.put((movies.build_movie_content, idx, {'imdb': tag['imdb_id'], 'tmdb': tag['id']}))
-			elif mtype == 'show':
-				queue.put((tvshows.build_tvshow_content, idx, {'imdb': tag['imdb_id'], 'tmdb': tag['id']}))
-			elif mtype == 'episode':
-				tmdb_id = tag.get('show_id') or tag.get('show_tmdb') or ''
-				ids = {'media_ids': {'tmdb': tmdb_id}, 'season': tag['season_number'], 'episode': tag['episode_number']}
-				queue.put((episodes.build_episode_content, idx, ids))
-			elif mtype == 'season':
-				tmdb_id = tag.get('show_id') or tag.get('show_tmdb') or ''
-				ids = {'tmdb_id': tmdb_id, 'season': tag['season_number'], 'sort': idx}
-				queue.put((seasons.build_season_list, ids))
-		return {'movies': movies, 'tvshows': tvshows, 'episodes': episodes, 'seasons': seasons}
+	def process_media_types(self, process_list, tpe):
+		movies, tvshows, episodes, seasons = Movies({}), TVShows({}), Episodes({}), Seasons({})
+		results = {'movies': movies, 'tvshows': tvshows, 'episodes': episodes, 'seasons': seasons}
+		for idx, media_obj in enumerate(process_list, 1):
+			mediatype = media_obj['mediatype']
+			if   mediatype == 'movie':
+				tpe.submit(movies.build_movie_content, idx, media_obj)
+			elif mediatype == 'show':
+				tpe.submit(tvshows.build_tvshow_content, idx, media_obj)
+			elif mediatype == 'episode':
+				tmdb_id = media_obj.get('show_id') or media_obj.get('show_tmdb') or ''
+				media_obj.update({'id': tmdb_id, 'season': media_obj['season_number'], 'episode': media_obj['episode_number']})
+				tpe.submit(episodes.build_episode_content, idx, media_obj)
+			elif mediatype == 'season':
+				tmdb_id = media_obj.get('show_id') or media_obj.get('show_tmdb') or ''
+				media_obj.update({'tmdb_id': tmdb_id, 'season': media_obj['season_number']})
+				tpe.submit(seasons.build_season_list, idx, media_obj)
+		return results
 
 class MdbListManager(list_helper.BaseListManager):
 	setting_key = 'mdblist_user'
@@ -215,7 +215,7 @@ class MdbListManager(list_helper.BaseListManager):
 
 	def check_item_exists(self, choice_id):
 		if any(x in choice_id for x in ('watchlist', 'collection')):
-			list_items = self.api.mdbl_collection_watchlist_items(choice_id, self.mediatype)
+			list_items = self.api.mdbl_fetch_collection_watchlist(choice_id, self.mediatype)
 		else: list_items = self.api.get_mdbl_list_contents('my_lists', choice_id)
 		return self.tmdb_id in {i['id'] for i in list_items}
 

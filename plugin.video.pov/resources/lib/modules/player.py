@@ -78,11 +78,11 @@ class POVPlayer(MediaPlayer):
 			listitem.setProperty('StartPercent', str(bookmark))
 
 			self.playback_event = False
+			self.exec_task('trakt_ids') # set before play() so script.trakt can identify the item
 			self.play(listitem.getPath(), listitem)
 			while self.playback_event is False: kodi_utils.sleep(100)
 			if callable(progress_media): progress_media()
 			kodi_utils.close_all_dialog()
-			self.exec_task('trakt_ids')
 			if self.mediatype == 'episode':
 				self.play_random_continual = 'random_continual' in self.meta
 				if not self.play_random_continual and self.autoplay_nextep:
@@ -223,16 +223,16 @@ class POVPlayer(MediaPlayer):
 		try:
 			if self.current_point >= self.set_watched:
 				if self.mediatype == 'movie': watched_params, watched_function = {
-					'mode': 'mark_as_watched_unwatched_movie', 'action': 'mark_as_watched',
+					'mode': 'mark_movie', 'action': 'mark_as_watched',
 					'refresh': 'false', 'from_playback': 'true',
 					'tmdb_id': self.tmdb_id, 'title': self.title, 'year': self.year
-					}, ws.mark_as_watched_unwatched_movie
+					}, ws.mark_movie
 				else: watched_params, watched_function = {
-					'mode': 'mark_as_watched_unwatched_episode', 'action': 'mark_as_watched',
+					'mode': 'mark_episode', 'action': 'mark_as_watched',
 					'refresh': 'false', 'from_playback': 'true',
 					'tmdb_id': self.tmdb_id, 'title': self.title, 'year': self.year,
 					'tvdb_id': self.tvdb_id, 'season': self.season, 'episode': self.episode
-					}, ws.mark_as_watched_unwatched_episode
+					}, ws.mark_episode
 				return self.exec_task('media_watched', watched_function, watched_params)
 			kodi_utils.clear_property('pov_total_autoplays')
 			if self.current_point < self.set_resume: return
